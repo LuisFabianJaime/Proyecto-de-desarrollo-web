@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #8B0000;    
+            --color-secundario: #1A1A1A;  
+            --color-accento: #8B0000;     
+            --color-texto: #FFFFFF;     
+            --color-fondo: #2A2A2A;       
+            --color-tarjeta: #1A1A1A;      
+            --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--fuente);
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .perfil {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .foto-perfil {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .titulo-profesional {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .reproductor {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 1.5rem;
+            max-width: 400px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-cancion {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .titulo-cancion {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .artista {
+            opacity: 0.8;
+        }
+        
+        .controles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-control {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .btn-play {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            background: var(--color-accento);
+        }
+        
+        .btn-play:hover {
+            background: #A52A2A;
+        }
+        
+        .barra-progreso {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .progreso {
+            height: 100%;
+            background: var(--color-accento);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .tiempo {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        section {
+            padding: 4rem 0;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+        
+        h2 {
+            color: var(--color-texto);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--color-accento);
+            margin: 0.5rem auto;
+        }
+        
+        .descripcion {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--color-tarjeta);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        
+        .habilidades-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .habilidad-item {
+            background-color: var(--color-tarjeta);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--color-primario);
+            border: 1px solid #333;
+        }
+        
+        .habilidad-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .habilidad-titulo {
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .habilidad-item ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .habilidad-item li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .habilidad-item li:before {
+            content: "•";
+            color: var(--color-primario);
+            position: absolute;
+            left: 0;
+        }
+        
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .proyecto-card {
+            background-color: var(--color-tarjeta);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid #333;
+        }
+        
+        .proyecto-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .proyecto-imagen {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .proyecto-contenido {
+            padding: 1.5rem;
+        }
+        
+        .proyecto-titulo {
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+        }
+        
+        .proyecto-descripcion {
+            color: var(--color-texto);
+            opacity: 0.9;
+        }
+        
+        .contacto-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--color-tarjeta);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        
+        .contacto-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contacto-icono {
+            margin-right: 0.5rem;
+            color: var(--color-primario);
+            width: 25px;
+            text-align: center;
+        }
+        
+        .contacto-enlace {
+            color: var(--color-texto);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contacto-enlace:hover {
+            color: var(--color-primario);
+        }
+        
+        footer {
+            background: var(--color-secundario);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="perfil">
+            <img src="gfplush.jpeg" alt="Tu nombre" class="foto-perfil">
+
+            <h1>Luis Fabian Jaime Landeros</h1>
+            <p class="titulo-profesional">Dibujante, animador y programador novato</p>
+            
+
+            <div class="reproductor">
+                <div class="info-cancion">
+                    <h3 class="titulo-cancion" id="tituloCancion">Dante</h3>
+                    <p class="artista" id="artistaCancion">Ghouljaboy</p>
+                </div>
+                
+                <div class="controles">
+                    <button class="btn-control" id="btnAnterior">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="btn-control btn-play" id="btnPlay">
+                        <i class="fas fa-play" id="iconoPlay"></i>
+                    </button>
+                    <button class="btn-control" id="btnSiguiente">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                
+                <div class="barra-progreso" id="barraProgreso">
+                    <div class="progreso" id="progreso"></div>
+                </div>
+                
+                <div class="tiempo">
+                    <span id="tiempoActual">0:00</span>
+                    <span id="duracionTotal">0:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section id="descripcion">
+        <h2>Sobre Mí</h2>
+        <div class="descripcion">
+            <p>Soy alguien promedio para mi, me gusta escuchar y hacer musica sobre como me siento, aún si tengo que experimentar bastante con el estilo de todo lo que conlleva, me guio más que nada de los artistas que me encantan, sea Depresión Sonora, Ghouljaboy, Cuco, Rojuu, La Texana o algun otro.</p>
+            <p>Siguiendo con la parte artistica me gusta dibujar y hacer animaciones, siento que estas 3 disciplinas son la mayor forma de expresión que puedo llegar a tener y donde realmente puedo plasmar mis ideas aún si son bastante fantasiosas</p>
+        </div>
+    </section>
+    
+    <section id="habilidades-duras">
+        <h2>Habilidades Duras</h2>
+        <div class="habilidades-container">
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-trophy"></i> Logros Profesionales / Academicos</h3>
+                <ul>
+                    <li>Diseñé la interfaz para una app de lectura en linea</li>
+                    <li>Participe en el equipo representativo de Basquet en secundaria</li>
+                </ul>
+            </div>
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-laptop-code"></i> Conocimientos Técnicos</h3>
+                <ul>
+                    <li>Diseño: Figma</li>
+                    <li>Desarrollo: HTML, Css y Python</li>
+                    <li>Dibujo y animación: Tahoma2D, IbisPaint</li>
+                </ul>
+            </div>
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-language"></i> Idiomas</h3>
+                <ul>
+                    <li>Español: Nativo</li>
+                    <li>Inglés: Avanzado (C1)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="habilidades-blandas">
+        <h2>Habilidades Blandas</h2>
+        <div class="habilidades-container">
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-users"></i> Trabajo en Equipo</h3>
+                <p>Colaboro efectivamente en equipos multidisciplinarios, valorando las perspectivas diversas y contribuyendo al éxito colectivo.</p>
+            </div>
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-comments"></i> Comunicación</h3>
+                <p>Comunico ideas técnicas de manera clara a audiencias no técnicas y documento procesos complejos de forma comprensible.</p>
+            </div>
+            <div class="habilidad-item">
+                <h3 class="habilidad-titulo"><i class="fas fa-lightbulb"></i> Resolución de Problemas</h3>
+                <p>Abordo desafíos complejos con pensamiento analítico, descomponiendo problemas en partes manejables y encontrando soluciones creativas.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="portafolio">
+        <h2>Portafolio</h2>
+        <div class="proyectos-grid">
+            <div class="proyecto-card">
+                <img src="changuillo.jpeg" alt="Proyecto 1" class="proyecto-imagen">
+                <div class="proyecto-contenido">
+                    <h3 class="proyecto-titulo">Diseño de app de lectura en linea</h3>
+                    <p class="proyecto-descripcion">Diseño completo de una aplicación móvil para leer libros digitales.</p>
+                </div>
+            </div>
+            
+            <div class="proyecto-card">
+                <img src="DanteEspada.jpeg" alt="Proyecto 2" class="proyecto-imagen">
+                <div class="proyecto-contenido">
+                    <h3 class="proyecto-titulo">Sitio Web de presentación</h3>
+                    <p class="proyecto-descripcion">Pagina web para dar una breve descripción de quien soy y que hago</p>
+                </div>
+            </div>
+            
+            <div class="proyecto-card">
+                <img src="markus.jpeg" alt="Proyecto 3" class="proyecto-imagen">
+                <div class="proyecto-contenido">
+                    <h3 class="proyecto-titulo">Producción Musical</h3>
+                    <p class="proyecto-descripcion">Canciones de diferentes generos subidas al internet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="contacto-info">
+            <div class="contacto-item">
+                <span class="contacto-icono"><i class="fas fa-envelope"></i></span>
+                <a href="mailto:Luiselcometas" class="contacto-enlace">luisfabianjaime@gmail.com</a>
+            </div>
+            <div class="contacto-item">
+                <span class="contacto-icono"><i class="fas fa-phone"></i></span>
+                <a href="tel:+1234567890" class="contacto-enlace">+1 (234) 567-890</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; CometHoliday todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const urlCancion = "Dante.mp3";
+
+        const tituloCancion = "Dante";
+        const artistaCancion = "Ghouljaboy";
+
+        const btnPlay = document.getElementById('btnPlay');
+        const iconoPlay = document.getElementById('iconoPlay');
+        const btnAnterior = document.getElementById('btnAnterior');
+        const btnSiguiente = document.getElementById('btnSiguiente');
+        const progreso = document.getElementById('progreso');
+        const barraProgreso = document.getElementById('barraProgreso');
+        const tiempoActual = document.getElementById('tiempoActual');
+        const duracionTotal = document.getElementById('duracionTotal');
+        const tituloCancionElement = document.getElementById('tituloCancion');
+        const artistaCancionElement = document.getElementById('artistaCancion');
+        
+
+        const audio = new Audio(urlCancion);
+        let reproduciendo = false;
+        let intervaloProgreso;
+        
+
+        tituloCancionElement.textContent = tituloCancion;
+        artistaCancionElement.textContent = artistaCancion;
+        
+
+        function toggleReproduccion() {
+            if (reproduciendo) {
+                audio.pause();
+                iconoPlay.classList.remove('fa-pause');
+                iconoPlay.classList.add('fa-play');
+                clearInterval(intervaloProgreso);
+            } else {
+                audio.play();
+                iconoPlay.classList.remove('fa-play');
+                iconoPlay.classList.add('fa-pause');
+                actualizarProgreso();
+            }
+            reproduciendo = !reproduciendo;
+        }
+        
+        function actualizarProgreso() {
+            intervaloProgreso = setInterval(() => {
+                if (audio.duration) {
+                    const porcentaje = (audio.currentTime / audio.duration) * 100;
+                    progreso.style.width = `${porcentaje}%`;
+                    tiempoActual.textContent = formatearTiempo(audio.currentTime);
+                }
+            }, 1000);
+        }
+        
+        function formatearTiempo(segundos) {
+            const minutos = Math.floor(segundos / 60);
+            const segs = Math.floor(segundos % 60);
+            return `${minutos}:${segs < 10 ? '0' : ''}${segs}`;
+        }
+        
+        function cambiarProgreso(evento) {
+            const rect = barraProgreso.getBoundingClientRect();
+            const clickX = evento.clientX - rect.left;
+            const nuevoTiempo = (clickX / rect.width) * audio.duration;
+            audio.currentTime = nuevoTiempo;
+            progreso.style.width = `${(nuevoTiempo / audio.duration) * 100}%`;
+        }
+        
+
+        audio.addEventListener('loadedmetadata', () => {
+            duracionTotal.textContent = formatearTiempo(audio.duration);
+        });
+        
+        audio.addEventListener('ended', () => {
+            reproduciendo = false;
+            iconoPlay.classList.remove('fa-pause');
+            iconoPlay.classList.add('fa-play');
+            progreso.style.width = '0%';
+            tiempoActual.textContent = '0:00';
+            clearInterval(intervaloProgreso);
+        });
+        
+
+        btnPlay.addEventListener('click', toggleReproduccion);
+        barraProgreso.addEventListener('click', cambiarProgreso);
+        
+
+        btnAnterior.addEventListener('click', () => {
+            alert("Función de canción anterior");
+        });
+        
+        btnSiguiente.addEventListener('click', () => {
+            alert("Función de siguiente canción");
+        });
+    </script>
+</body>
+</html>
